@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="name"
+        placeholder="Enter Name">
+
+        <input type="text" id="mobile"
+        placeholder="Enter Mobile Number">
+
+        <input type="email" id="email"
+        placeholder="Enter Email">
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+
+        <input type="password" id="confirm"
+        placeholder="Confirm Password">
+
+        <button type="submit">Register</button>
+
+        <p id="message"></p>
+
+    </form>
+
+</div>
+
+<script>
+
+function validateForm()
+{
+    let name = document.getElementById("name").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let message = document.getElementById("message");
+
+    if(name === "")
+    {
+        message.innerHTML = "Please enter your name.";
+        message.style.color = "red";
+        return false;
+    }
+
+    if(!/^[0-9]{10}$/.test(mobile))
+    {
+        message.innerHTML = "Enter a valid 10-digit mobile number.";
+        message.style.color = "red";
+        return false;
+    }
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    {
+        message.innerHTML = "Enter a valid email address.";
+        message.style.color = "red";
+        return false;
+    }
+
+    if(password.length < 8)
+    {
+        message.innerHTML = "Password must contain at least 8 characters.";
+        message.style.color = "red";
+        return false;
+    }
+
+    if(password !== confirm)
+    {
+        message.innerHTML = "Passwords do not match.";
+        message.style.color = "red";
+        return false;
+    }
+
+    message.innerHTML = "Registration Successful!";
+    message.style.color = "green";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>

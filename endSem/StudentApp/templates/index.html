@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Data Storage System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 12px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>File Data Storage System</h2>
+
+    <h3>Save New Data</h3>
+
+    <input type="text" id="name"
+           placeholder="Enter Name">
+
+    <textarea id="information"
+              placeholder="Enter Information"></textarea>
+
+    <button onclick="saveData()">Save Data</button>
+
+    <hr>
+
+    <h3>Search Existing Data</h3>
+
+    <input type="text" id="searchName"
+           placeholder="Enter Name to Search">
+
+    <button onclick="searchData()">Search Data</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function saveData() {
+
+    const name = document.getElementById("name").value;
+    const information =
+        document.getElementById("information").value;
+
+    const response = await fetch("/save", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            information: information
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText =
+        data.message;
+
+    if (response.ok) {
+        document.getElementById("name").value = "";
+        document.getElementById("information").value = "";
+    }
+}
+
+
+async function searchData() {
+
+    const name = document.getElementById("searchName").value;
+
+    const response = await fetch("/search", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name
+        })
+    });
+
+    const data = await response.json();
+
+    const result = document.getElementById("result");
+
+    if (data.found) {
+
+        result.innerText =
+            data.message + "\nFile Path: " + data.path;
+
+    } else {
+
+        result.innerText = data.message;
+    }
+}
+
+</script>
+
+</body>
+</html>

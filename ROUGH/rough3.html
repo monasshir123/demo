@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: darkblue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .details {
+            background: #eaf2f8;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Event Registration</h1>
+
+    <div class="details">
+        <h3>Event: Tech Fest 2026</h3>
+        <p>Date: 20 December 2026</p>
+        <p>Venue: NIT Raipur</p>
+        <p>Registration Fee: Rs. 200</p>
+    </div>
+
+    <h3>Participant Details</h3>
+
+    <form onsubmit="register(event)">
+
+        <input type="text" id="name"
+        placeholder="Participant Name" required>
+
+        <input type="email" id="email"
+        placeholder="Email Address" required>
+
+        <input type="number" id="members"
+        placeholder="Number of Participants"
+        min="1" required>
+
+        <button type="submit">
+            Register Now
+        </button>
+
+    </form>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<script>
+    function register(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let members = Number(
+            document.getElementById("members").value
+        );
+
+        let fee = 2600;
+        let total = fee * members;
+
+        document.getElementById("result").innerHTML =
+            "Welcome " + name +
+            "<br>Total Registration Fee: Rs. " + total;
+    }
+</script>
+
+</body>
+</html>

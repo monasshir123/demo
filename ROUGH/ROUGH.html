@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h2>Login Form</h2>
+
+        <form onsubmit="login(event)">
+
+            <input type="text" id="username"
+            placeholder="Enter Username" required>
+
+            <input type="password" id="password"
+            placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+
+        function login(event) {
+
+            event.preventDefault();
+
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if(user == "admin" && pass == "1234") {
+
+                document.getElementById("message").innerHTML =
+                "Login Successful!";
+
+            }
+            else {
+
+                document.getElementById("message").innerHTML =
+                "Invalid Username or Password!";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>

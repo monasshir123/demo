@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Connect — Student Directory</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--text:#edf3ff;--muted:#9baac5;--accent:#66d9ff;--accent2:#8d7bff;--line:#25334d}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 15% 0%,#182648 0,transparent 35%),var(--bg);color:var(--text)}
+.wrap{max-width:1100px;margin:auto;padding:36px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#081120;font-size:20px}
+.tag{font-size:12px;color:var(--accent);border:1px solid #31516c;padding:7px 11px;border-radius:999px}
+.hero{margin-bottom:28px}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}
+.hero p{max-width:680px;color:var(--muted);line-height:1.7;margin:0}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+input{flex:1;min-width:220px;background:#0f1728;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font-size:15px;outline:none}
+input:focus{border-color:var(--accent)}
+button{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;color:#081120;background:linear-gradient(135deg,var(--accent),#9c9aff);transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 22px}
+.stat{border:1px solid var(--line);background:var(--panel);padding:12px 16px;border-radius:12px;color:var(--muted);font-size:13px}
+.stat strong{color:var(--text);font-size:17px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:17px;padding:19px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#466381}
+.avatar{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#294a69,#7765d9);display:grid;place-items:center;font-size:19px;font-weight:800;margin-bottom:14px}
+.card h3{margin:0 0 5px;font-size:18px}
+.email{color:var(--accent);font-size:13px;overflow-wrap:anywhere}
+.info{color:var(--muted);font-size:13px;line-height:1.6;margin-top:12px}
+.info span{display:block}
+.status{padding:32px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+footer{margin-top:34px;color:#71819c;font-size:12px;text-align:center}
+code{color:#b6eaff;background:#0c1526;padding:2px 5px;border-radius:5px}
+@media(max-width:600px){.wrap{padding:22px 14px}.toolbar button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">↗</div><span>API CONNECT</span></div>
+  <div class="tag">JAVASCRIPT · FETCH · JSON</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Live API demonstration</div>
+  <h1>Student Directory</h1>
+  <p>This webpage requests data from a public API. JavaScript receives the response and builds the student cards dynamically—no student data is hard-coded into the cards.</p>
+</section>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search name, email or city…" aria-label="Search students">
+  <button id="loadBtn" onclick="loadStudents()">↻ Fetch data from API</button>
+</div>
+<div class="stats">
+  <div class="stat"><strong id="count">—</strong> students shown</div>
+  <div class="stat"><strong id="source">JSONPlaceholder</strong> API source</div>
+  <div class="stat"><strong id="state">Waiting</strong> request status</div>
+</div>
+<section id="studentGrid" class="grid">
+  <div class="status">Press <b>Fetch data from API</b> to send your first request.</div>
+</section>
+<footer>Learning demo · API: https://jsonplaceholder.typicode.com/users</footer>
+</div>
+<script>
+const API_URL = "https://jsonplaceholder.typicode.com/users";
+let students = [];
+
+async function loadStudents() {
+  const grid = document.getElementById("studentGrid");
+  const button = document.getElementById("loadBtn");
+  document.getElementById("state").textContent = "Loading…";
+  button.disabled = true;
+  button.textContent = "Loading…";
+  grid.innerHTML = '<div class="status">⏳ Sending request to API and waiting for response…</div>';
+
+  try {
+    // 1) Request: JavaScript asks the API for users.
+    const response = await fetch(API_URL);
+
+    // 2) Check: Did the server return a successful HTTP status?
+    if (!response.ok) {
+      throw new Error("HTTP error: " + response.status);
+    }
+
+    // 3) Convert response body from JSON text into JavaScript data.
+    const data = await response.json();
+
+    // 4) Store received data, then display it.
+    students = data;
+    document.getElementById("state").textContent = "Success ✓";
+    renderStudents(students);
+  } catch (error) {
+    document.getElementById("state").textContent = "Error";
+    grid.innerHTML = `<div class="status">❌ Could not load data.<br><small>${error.message}</small><br>Check your internet connection and try again.</div>`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Fetch data from API";
+  }
+}
+
+function renderStudents(list) {
+  const grid = document.getElementById("studentGrid");
+  document.getElementById("count").textContent = list.length;
+
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="status">No matching students found.</div>';
+    return;
+  }
+
+  // Build HTML cards from API data (dynamic).
+  grid.innerHTML = list.map(student => `
+    <article class="card">
+      <div class="avatar">${student.name.split(" ").map(part => part[0]).slice(0,2).join("").toUpperCase()}</div>
+      <h3>${student.name}</h3>
+      <div class="email">${student.email}</div>
+      <div class="info">
+        <span>📍 ${student.address.city}</span>
+        <span>🏢 ${student.company.name}</span>
+        <span>🌐 ${student.website}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Search filters the data already received; no second API request needed.
+document.getElementById("search").addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+  const filtered = students.filter(student =>
+    student.name.toLowerCase().includes(query) ||
+    student.email.toLowerCase().includes(query) ||
+    student.address.city.toLowerCase().includes(query)
+  );
+  renderStudents(filtered);
+});
+
+// Automatically fetch once when page opens:
+loadStudents();
+</script>
+</body>
+</html>

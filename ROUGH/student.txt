@@ -1,0 +1,12 @@
+AJAX Example
+Illustration of the webpage before clicking
+AJAX Example
+Get Student Data
+Student information will appear here.
+
+
+After the server responds
+Student Details
+- Name: Monasshir
+- Course: MCA
+- College: NIT Raipur
